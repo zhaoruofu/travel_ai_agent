@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # 1. 关系型数据库 (PostgreSQL)
+  postgres:
+    image: postgres:15-alpine
+    container_name: travel_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: travel_user
+      POSTGRES_PASSWORD: travel_pass
+      POSTGRES_DB: travel_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # 2. 高速缓存 (Redis)
+  redis:
+    image: redis:7-alpine
+    container_name: travel_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # 3. FastAPI 后端服务
+  backend:
+    build: .
+    container_name: travel_backend
+    restart: always
+    command: python server.py
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://travel_user:travel_pass@postgres:5432/travel_db
+      - REDIS_URL=redis://redis:6379/0
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - redis
+
+  # 4. Streamlit 前端界面
+  frontend:
+    build: .
+    container_name: travel_frontend
+    restart: always
+    command: streamlit run ui.py --server.port=8501 --server.address=0.0.0.0
+    environment:
+      - API_BASE=http://backend:8080
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

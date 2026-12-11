@@ -1,0 +1,32 @@
+# ==========================================
+# Mini 旅小智 (Travel AI Agent) - 项目核心依赖清单
+# ==========================================
+
+# 1. 大模型与多智能体核心 (LangChain / LangGraph)
+langchain-openai>=0.3.0
+langchain-core>=0.3.0
+langgraph>=0.2.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+python-dotenv>=1.0.0
+
+# 2. 网络请求与数据校验
+requests>=2.31.0
+pydantic>=2.0.0
+
+# 3. Web API 接口服务 (FastAPI)
+fastapi>=0.110.0
+uvicorn>=0.28.0
+
+# 4. 关系型数据库与缓存 (PostgreSQL + Redis)
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+redis>=5.0.0
+
+# 5. 前端交互界面 (Streamlit)
+streamlit>=1.35.0
+
+# 6. 本地向量知识库 RAG (FAISS + 向量模型)
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0
+langfuse>=3.0.0
